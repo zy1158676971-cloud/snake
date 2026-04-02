@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>贪吃蛇（Canvas）</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__title">贪吃蛇</div>
+          <div class="brand__subtitle">HTML5 Canvas · 原生 JS</div>
+        </div>
+
+        <div class="stats" role="status" aria-live="polite">
+          <div class="stat">
+            <div class="stat__label">分数</div>
+            <div class="stat__value" id="scoreValue">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">最高分</div>
+            <div class="stat__value" id="bestValue">0</div>
+          </div>
+          <div class="stat stat--state">
+            <div class="stat__label">状态</div>
+            <div class="stat__value" id="stateValue">未开始</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="panel">
+          <div class="canvasWrap">
+            <canvas id="gameCanvas" aria-label="贪吃蛇游戏画布" role="img"></canvas>
+            <div class="overlay" id="overlay" aria-hidden="true">
+              <div class="overlay__card">
+                <div class="overlay__title" id="overlayTitle">贪吃蛇</div>
+                <div class="overlay__desc" id="overlayDesc">点击开始或按空格开始</div>
+                <div class="overlay__hint">方向键 / WASD · 空格暂停 · R 重开</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="btn btn--primary" id="startBtn" type="button">开始</button>
+            <button class="btn" id="pauseBtn" type="button" disabled>暂停</button>
+            <button class="btn" id="restartBtn" type="button" disabled>重开</button>
+            <button class="btn" id="soundBtn" type="button" aria-pressed="true">音效：开</button>
+          </div>
+
+          <div class="touchControls" aria-label="移动端方向控制">
+            <button class="dpad dpad--up" type="button" data-dir="up" aria-label="向上">▲</button>
+            <button class="dpad dpad--left" type="button" data-dir="left" aria-label="向左">◀</button>
+            <button class="dpad dpad--right" type="button" data-dir="right" aria-label="向右">▶</button>
+            <button class="dpad dpad--down" type="button" data-dir="down" aria-label="向下">▼</button>
+          </div>
+        </section>
+
+        <aside class="help" aria-label="游戏说明">
+          <div class="help__title">玩法说明</div>
+          <ul class="help__list">
+            <li>使用方向键或 WASD 控制蛇移动；移动端可滑动画布或使用方向按钮。</li>
+            <li>吃到食物得分并变长；速度会随得分略微提升。</li>
+            <li>撞到边界或自身则游戏结束；最高分会保存在本地。</li>
+            <li>空格键可暂停/继续；R 键可立即重新开始。</li>
+          </ul>
+          <div class="help__note">提示：首次开启音效需要一次用户交互（点击按钮/画布）。</div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./main.js" defer></script>
+  </body>
+</html>
